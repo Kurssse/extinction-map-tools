@@ -1,0 +1,44 @@
+{
+  "map": "nightfall",
+  "cycle_hives": {
+    "1": ["checkpoint_hive_01", "checkpoint_hive_02", "checkpoint_hive_03", "checkpoint_hive_04", "checkpoint_hive_05"],
+    "2": ["checkpoint_hive_01", "checkpoint_hive_02", "checkpoint_hive_03", "checkpoint_hive_04", "checkpoint_hive_05"],
+    "3": ["checkpoint_hive_01", "checkpoint_hive_02", "checkpoint_hive_03", "checkpoint_hive_04", "checkpoint_hive_05"],
+    "4": ["checkpoint_hive_01", "checkpoint_hive_02", "checkpoint_hive_03", "checkpoint_hive_04", "checkpoint_hive_05"],
+    "5": ["first_spider_fight"],
+    "6": ["compound_hive_01", "compound_hive_02", "compound_hive_03", "compound_hive_04", "compound_hive_07", "compound_hive_08"],
+    "7": ["compound_hive_01", "compound_hive_02", "compound_hive_03", "compound_hive_04", "compound_hive_07", "compound_hive_08"],
+    "8": ["compound_hive_01", "compound_hive_02", "compound_hive_03", "compound_hive_04", "compound_hive_07", "compound_hive_08"],
+    "9": ["compound_hive_05", "compound_hive_06"],
+    "10": ["facility_hive_01", "facility_hive_02", "facility_hive_03", "facility_hive_04", "facility_hive_05"],
+    "11": ["facility_hive_01", "facility_hive_02", "facility_hive_03", "facility_hive_04", "facility_hive_05"],
+    "12": ["facility_hive_01", "facility_hive_02", "facility_hive_03", "facility_hive_04", "facility_hive_05"],
+    "13": ["facility_hive_01", "facility_hive_02", "facility_hive_03", "facility_hive_04", "facility_hive_05"],
+    "14": ["facility_hive_07"]
+  },
+  "cycle_names": {
+    "1": "Area 1 Hive 1",
+    "2": "Area 1 Hive 2",
+    "3": "Area 1 Hive 3",
+    "4": "Area 1 Hive 4",
+    "5": "First Breeder",
+    "6": "Area 2 Hive 1",
+    "7": "Area 2 Hive 2",
+    "8": "Area 2 Hive 3",
+    "9": "Area 2 Hive 4",
+    "10": "Area 3 Hive 1",
+    "11": "Area 3 Hive 2",
+    "12": "Area 3 Hive 3",
+    "13": "Area 3 Hive 4",
+    "14": "Final Hive"
+  },
+  "cycle_ranges": {
+    "min": 1,
+    "max": 14
+  },
+   "images": [
+    { "min": 1, "max": 5, "file": "images/NF1.png" },
+    { "min": 6, "max": 9, "file": "images/NF2.png" },
+    { "min": 10, "max": 14, "file": "images/NF3.png" }
+  ]
+}

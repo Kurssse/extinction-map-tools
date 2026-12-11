@@ -1,0 +1,40 @@
+{
+  "map": "mayday",
+  "cycle_hives": {
+    "1": ["mini_lung_00"],
+    "2": ["well_deck_2"],
+    "3": ["well_deck_3"],
+    "4": ["cargo_area_mini_1", "cargo_area_mini_2", "cargo_area_mini_4"],
+    "5": ["cargo_area_mini_1", "cargo_area_mini_2", "cargo_area_mini_3", "cargo_area_mini_4"],
+    "6": ["cargo_area_mini_1", "cargo_area_mini_2", "cargo_area_mini_3", "cargo_area_mini_4"],
+    "7": ["cargo_area_main"],
+    "8": ["top_deck_mini_1", "top_deck_mini_2", "top_deck_mini_3"],
+    "9": ["top_deck_mini_1", "top_deck_mini_2", "top_deck_mini_3"],
+    "10": ["lab_mini_1", "lab_mini_2", "lab_mini_3", "lab_mini_4"],
+    "11": ["lab_mini_1", "lab_mini_2", "lab_mini_3", "lab_mini_4"],
+    "12": ["lab_mini_1", "lab_mini_2", "lab_mini_3", "lab_mini_4"]
+  },
+  "cycle_names": {
+    "1": "First Hive",
+    "2": "Second Hive",
+    "3": "Tentacle Miniboss",
+    "4": "Area 2 Hive 1",
+    "5": "Area 2 Hive 2",
+    "6": "Area 2 Hive 3",
+    "7": "Area 2 Door",
+    "8": "Top Deck Hive 1",
+    "9": "Top Deck Hive 2",
+    "10": "Lab Hive 1",
+    "11": "Lab Hive 2",
+    "12": "Lab Hive 3"
+  },
+  "cycle_ranges": {
+    "min": 1,
+    "max": 12
+  },
+   "images": [
+    { "min": 1, "max": 3, "file": "images/Mayday1.png" },
+    { "min": 4, "max": 7, "file": "images/Mayday2.png" },
+    { "min": 8, "max": 12, "file": "images/Mayday3.png" }
+  ]
+}

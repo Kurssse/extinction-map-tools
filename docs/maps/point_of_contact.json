@@ -1,0 +1,44 @@
+{
+  "map": "point_of_contact",
+  "cycle_hives": {
+    "1": ["mini_lung"],
+    "2": ["lodge_lung_1", "lodge_lung_2", "lodge_lung_4", "lodge_lung_5", "lodge_lung_6"],
+    "3": ["lodge_lung_1", "lodge_lung_2", "lodge_lung_4", "lodge_lung_5", "lodge_lung_6"],
+    "4": ["lodge_lung_1", "lodge_lung_2", "lodge_lung_4", "lodge_lung_5", "lodge_lung_6"],
+    "5": ["lodge_lung_3"],
+    "6": ["city_lung_1", "city_lung_2", "city_lung_3", "city_lung_4"],
+    "7": ["city_lung_1", "city_lung_2", "city_lung_3", "city_lung_4"],
+    "8": ["city_lung_1", "city_lung_2", "city_lung_3", "city_lung_4"],
+    "9": ["city_lung_5"],
+    "10": ["lake_lung_1", "lake_lung_2", "lake_lung_3", "lake_lung_4", "lake_lung_6"],
+    "11": ["lake_lung_1", "lake_lung_2", "lake_lung_3", "lake_lung_4", "lake_lung_6"],
+    "12": ["lake_lung_1", "lake_lung_2", "lake_lung_3", "lake_lung_4", "lake_lung_6"],
+    "13": ["lake_lung_1", "lake_lung_2", "lake_lung_3", "lake_lung_4", "lake_lung_6"],
+    "14": ["crater_lung"]
+  },
+  "cycle_names": {
+    "1": "First Hive",
+    "2": "Area 1 Hive 1",
+    "3": "Area 1 Hive 2",
+    "4": "Area 1 Hive 3",
+    "5": "Barrier Hive 1",
+    "6": "Area 2 Hive 1",
+    "7": "Area 2 Hive 2",
+    "8": "Area 2 Hive 3",
+    "9": "Barrier Hive 2",
+    "10": "Area 3 Hive 1",
+    "11": "Area 3 Hive 2",
+    "12": "Area 3 Hive 3",
+    "13": "Area 3 Hive 4",
+    "14": "Final Hive"
+  },
+  "cycle_ranges": {
+    "min": 1,
+    "max": 14
+  },
+  "images": [
+    { "min": 1, "max": 5, "file": "images/POC1.png" },
+    { "min": 6, "max": 9, "file": "images/POC2.png" },
+    { "min": 10, "max": 14, "file": "images/POC3.png" }
+  ]
+}

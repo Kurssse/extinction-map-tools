@@ -1,0 +1,177 @@
+body {
+  background-color: #121212;
+  color: #e0e0e0;
+  font-family: system-ui, sans-serif;
+  margin: 20px;
+}
+
+h1, h2, h3 {
+  color: #ffffff;
+}
+
+.info-box {
+  position: relative;
+  display: inline-flex;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.info-button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  color: #b0b0b0;
+  cursor: help;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.info-tooltip {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(340px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #1e1e1e;
+  box-shadow: 0 4px 12px #0009;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+th:hover .info-tooltip,
+th:focus-within .info-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+th:last-child .info-tooltip {
+  right: 0;
+  left: auto;
+}
+
+.mayday-ugv-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+select, button {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+  border: 1px solid #333;
+  padding: 4px 6px;
+}
+
+button:hover {
+  background-color: #2a2a2a;
+}
+
+.view-switch {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.view-switch button[aria-pressed="true"] {
+  border-color: #7db4ff;
+  color: #ffffff;
+}
+
+.notice {
+  color: #b0b0b0;
+  max-width: 900px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+table {
+  border-collapse: collapse;
+  margin-top: 10px;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #333;
+  padding: 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: #1f1f1f;
+}
+
+td span {
+  color: #7db4ff;
+}
+
+td span:hover {
+  text-decoration: underline;
+}
+
+#used-list {
+  color: #b0b0b0;
+}
+
+#map-image {
+  max-width: 60%;
+  height: auto;
+  border: 1px solid #333;
+  margin-left: 20px;
+}
+
+.settings-container {
+  display: flex;
+  gap: 20px;
+}
+
+#exodus-tracker {
+  margin-top: 16px;
+}
+
+#conduit-order {
+  display: grid;
+  gap: 6px;
+}
+
+#conduit-order label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#conduit-order select {
+  min-width: 150px;
+}
+
+@media (max-width: 700px) {
+  body {
+    margin: 12px;
+  }
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .settings {
+    min-width: 0;
+  }
+
+  table {
+    font-size: 0.9em;
+  }
+}

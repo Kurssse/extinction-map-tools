@@ -1,0 +1,168 @@
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Extinction Challenge Tool</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .layout {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .settings {
+      min-width: 250px;
+    }
+
+    .map {
+      flex: 1;
+    }
+
+    .map img {
+      max-width: 40%;
+      height: auto;
+      border: 1px solid #444;
+    }
+  </style>
+</head>
+<body>
+<h1>Extinction Challenge Tool</h1>
+
+<nav class="view-switch" aria-label="Tool view">
+  <button id="challenge-view-button" type="button" aria-pressed="true">Challenge View</button>
+  <button id="spawn-view-button" type="button" aria-pressed="false">Spawn Table View</button>
+</nav>
+
+<div class="layout">
+  <div class="settings">
+    <h2>Settings</h2>
+
+    <label>
+      Map:
+      <select id="map">
+        <option value="point_of_contact">Point of Contact</option>
+        <option value="nightfall">Nightfall</option>
+        <option value="mayday">Mayday</option>
+        <option value="awakening">Awakening</option>
+        <option value="exodus">Exodus</option>
+      </select>
+    </label>
+
+    <div id="challenge-only-controls" class="challenge-only">
+      <br><br>
+      <label>
+        Difficulty:
+        <select id="difficulty">
+          <option value="default">Regular</option>
+          <option value="hardcore">Hardcore</option>
+        </select>
+      </label>
+
+      <br><br>
+      <label>
+        Cycle:
+        <select id="cycle"></select>
+      </label>
+
+      <br><br>
+      <label>
+        Players:
+        <select id="players">
+          <option value="1">Solo</option>
+          <option value="2">Coop</option>
+        </select>
+      </label>
+
+      <br><br>
+
+      <br><br>
+      <button id="run">Get Valid Challenges</button>
+    </div>
+
+    <section id="exodus-tracker" hidden>
+      <h3>Generator order</h3>
+      <div id="conduit-order"></div>
+    </section>
+
+    <div id="spawn-only-controls" class="spawn-only" hidden>
+      <br><br>
+      <label>
+        Difficulty:
+        <select id="spawn-difficulty">
+          <option value="default">Regular</option>
+          <option value="hardcore">Hardcore</option>
+          <option value="chaos">Chaos</option>
+        </select>
+      </label>
+
+      <br><br>
+      <label>
+        Players:
+        <select id="spawn-players">
+          <option value="1">Solo</option>
+          <option value="2">2 Players</option>
+          <option value="3">3 Players</option>
+          <option value="4">4 Players</option>
+          <option value="uhc">UHC</option>
+        </select>
+      </label>
+
+      <br><br>
+      <label>
+        Cycle:
+        <select id="spawn-cycle"></select>
+      </label>
+
+      <label id="mayday-ugv-option" class="mayday-ugv-option" hidden>
+        <input id="mayday-ugv-checkbox" type="checkbox">
+        UGV Hive
+      </label>
+    </div>
+  </div>
+
+  <div class="map">
+    <h2>Map Reference</h2>
+    
+    <img id="map-image" style="display:none;">
+
+    <div class="map-credits">
+    Map images by <strong>ejbjeb123</strong><br>
+      <a href="https://discord.gg/MCe9ETHD" target="_blank">
+        Extinction Discord Server
+      </a>
+    </div>
+  </div>
+</div>
+
+<section id="spawn-view" hidden>
+  <h2>Spawn Table</h2>
+  <p id="spawn-source-note" class="notice"></p>
+  <details class="notice spawn-event-help">
+    <summary>How spawn events work</summary>
+    <p>Spawn events are triggered by in-game notifications. Each event describes its trigger. The game randomly selects one listed wave set; waves in that set spawn in order, with each delay applied before its wave. A blocking wave makes the event wait until its aliens are killed before continuing; non-blocking waves let it continue sooner. The event time limit releases the event's wait and resumes intensity spawning, but does not stop wave-processing that is still running.</p>
+    <p>Layer-triggered events are listed separately from intensity. Their timing shows elapsed drill time and drill depth remaining; it is not an intensity threshold. Layer events are ordered from earliest to latest in the drill. Point of Contact Escape events are timed from escape triggers. The First Breeder can call posture_1-4 after a 90s initial delay, then on a random 60-90s cooldown; the Final Breeder can call posture_11-14 after a 20s initial delay, then on a random 15-25s cooldown. The elevated-attack event runs during the final Breeder's elevated egg attack. Awakening Ark events trigger at progress milestones.</p>
+  </details>
+  <details class="notice spawn-respawn-help">
+    <summary>How respawning works</summary>
+    <p>The game checks the active intensity respawn threshold against the total number of active aliens. When the count is at or below the threshold and intensity spawning is active, it waits the respawn delay and then respawns the alien types configured. Intensity spawning can be paused while a spawn event runs or for 10 seconds when a container spawn occurs. A blank or negative threshold disables threshold-based respawning; a blank or negative delay adds no wait.</p>
+  </details>
+  <div id="spawn-output" aria-live="polite"></div>
+</section>
+
+<section id="challenge-results" class="challenge-only">
+  <h2>Results</h2>
+  <div id="output"></div>
+
+  <p id="note" style="margin-top:10px; font-size: 0.9em;">
+    Note: Click a challenge to mark it as used and remove it from future results.
+  </p>
+
+  <h3>Used Challenges</h3>
+  <div id="used-list"></div>
+  <button id="clear-used">Clear All Used Challenges</button>
+</section>
+<script src="main.js"></script>
+</body>
+</html>
