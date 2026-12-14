@@ -49,7 +49,9 @@ h1, h2, h3 {
 }
 
 th:hover .info-tooltip,
-th:focus-within .info-tooltip {
+th:focus-within .info-tooltip,
+.weapon-challenge-help:hover .info-tooltip,
+.weapon-challenge-help:focus-within .info-tooltip {
   opacity: 1;
   visibility: visible;
 }
@@ -64,6 +66,17 @@ th:last-child .info-tooltip {
   align-items: center;
   gap: 6px;
   margin-top: 12px;
+}
+
+.weapon-challenge-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+#remove-weapon-challenges-option[hidden] {
+  display: none;
 }
 
 select, button {

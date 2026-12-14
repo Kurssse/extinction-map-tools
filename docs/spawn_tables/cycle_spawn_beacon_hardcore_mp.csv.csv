@@ -161,12 +161,10 @@ a0,b1,c2,d3,e4,f5,g6,h7,i8,j9,k10,l11,m12,n13,o14,p15,q16,r17,s18
 159,13,10,100,12,5,,goon,5 5,brute,3 3,seeder,2 2,,,,,locust,2 2
 160,13,11,109,12,5,,goon,5 5,brute,3 3,,,minion_nometeor,4 4,,,,
 161,13,END (180),110,12,5,,goon,5 5,brute,3 3,,,minion_nometeor,4 4,,,,
-162,13,Gas (x1),320,18,1,,,,brute,9 9 9,,,,,elite,5 5 5,locust,2 2 2
 163,14,First Quarter Spawning (0),0,13,8,,goon,4 4 4,brute,3 3 3,seeder,2 2 2,,,,,,
 164,14,1,15,13,8,,goon,4 4,brute,2 2,seeder,1 1,minion_nometeor,4 4 4,,,,
 165,14,2,30,13,8,,goon,4 4,brute,2 2 2,seeder,1 1,minion_nometeor,4 4,,,,
 166,14,3,45,13,8,,goon,4 4,brute,2 2,seeder,1 1,minion_nometeor,4 4,,,,
-167,14,DEATH,360,13,8,,,,brute,18 18 18,,,,,,,,
 168,15,First Quarter Heating (0),0,13,8,,goon,3 3 3,brute,3 3 3,seeder,2 2 3,minion_nometeor,4 4 4,,,,
 169,15,1,30,13,8,,goon,3 3,brute,3 3,seeder,2 2,minion_nometeor,4 4,,,,
 170,15,DEATH,360,13,8,,,,brute,18 18 18,,,,,,,,
@@ -174,7 +172,6 @@ a0,b1,c2,d3,e4,f5,g6,h7,i8,j9,k10,l11,m12,n13,o14,p15,q16,r17,s18
 172,16,1,15,13,8,,goon,3 3,brute,4 4,seeder,2 2,minion_nometeor,4 4,,,,
 173,16,2,30,13,8,,goon,3 3,brute,4 4,seeder,2 2,minion_nometeor,4 4,,,,
 174,16,3,45,13,8,,goon,3 3,brute,4 4,seeder,2 2,minion_nometeor,4 4,,,,
-175,16,DEATH,360,13,8,,,,brute,18 18 18,,,,,,,,
 176,17,Second Quarter Heating (0),0,13,8,,,,,,,,,,,,elite,1 1 1
 177,17,1,1,13,8,,goon,2 2 2,brute,4 4 4,seeder,2 2 3,minion_nometeor,4 4 4,,,,
 178,17,2,30,13,8,,goon,2 2,brute,4 4,seeder,2 2,minion_nometeor,4 4,,,,
@@ -183,7 +180,6 @@ a0,b1,c2,d3,e4,f5,g6,h7,i8,j9,k10,l11,m12,n13,o14,p15,q16,r17,s18
 181,18,1,15,13,8,,goon,3 3,brute,3 3,seeder,1 1,minion_nometeor,3 3 3,locust,1 1 1,,
 182,18,2,30,13,8,,goon,3 3,brute,3 3,seeder,1 1,minion_nometeor,3 3,,,,
 183,18,3,45,13,8,,goon,3 3,brute,3 3,seeder,1 1,minion_nometeor,3 3,,,,
-184,18,DEATH,360,13,8,,,,brute,18 18 18,,,,,,,,
 185,19,Third Quarter Heating (0),0,13,8,,goon,3 3 3,brute,3 3 3,seeder,2 2 3,minion_nometeor,3 3 3,locust,1 1 1,,
 186,19,1,30,13,8,,goon,3 3,brute,3 3,seeder,2 2,minion_nometeor,3 3,locust,1 1 1,,
 187,19,DEATH,360,13,8,,,,brute,18 18 18,,,,,,,,
@@ -191,7 +187,6 @@ a0,b1,c2,d3,e4,f5,g6,h7,i8,j9,k10,l11,m12,n13,o14,p15,q16,r17,s18
 189,20,1,15,13,8,,goon,3 3,brute,3 3,seeder,1 1,minion_nometeor,3 3 3,locust,1 1 1,,
 190,20,2,30,13,8,,goon,3 3,brute,3 3,seeder,1 1,minion_nometeor,3 3,,,,
 191,20,3,45,13,8,,goon,3 3,brute,3 3,seeder,1 1,minion_nometeor,3 3,,,,
-192,20,DEATH,360,13,8,,,,brute,18 18 18,,,,,,,,
 193,21,Fourth Quarter Heating (0),0,13,8,,,,,,,,,,,,elite,1 1 1
 194,21,1,1,13,8,,goon,2 2 2,brute,4 4 4,seeder,2 2 3,minion_nometeor,3 3 3,,,,
 195,21,2,30,13,8,,goon,2 2,brute,4 4,seeder,2 2,minion_nometeor,3 3,locust,1 1 1,,
