@@ -104,6 +104,8 @@ export function populateCycles() {
     const names = appState.mapData.cycle_names;
 
     for (let i = min; i <= max; i++) {
+        if (appState.mapData.map === "point_of_contact" && (i === 5 || i === 9)) continue;
+
         if (!names || !names[i]) {
             throw new Error(`Missing cycle name for cycle ${i}`); 
         }
@@ -258,32 +260,71 @@ function renderTable(challengesByHive) {
     const container = document.getElementById("output");
     container.innerHTML = "";
 
-    const table = document.createElement("table");
-    table.border = 1;
+    const hiveEntries = Object.entries(challengesByHive);
+    const commonChallenges = hiveEntries.length > 0
+        ? hiveEntries[0][1].filter(challenge =>
+            hiveEntries.every(([, challenges]) => challenges.includes(challenge))
+        )
+        : [];
+    const commonChallengeSet = new Set(commonChallenges);
 
-    const header = table.insertRow();
-    header.insertCell().textContent = "Hive";
-    header.insertCell().textContent = "Challenges";
-
-    for (const [hive, chList] of Object.entries(challengesByHive)) {
-        const row = table.insertRow();
-        row.insertCell().textContent = hive;
-
-        const cell = row.insertCell();
-        chList.forEach((ch, index) => {
+    const appendChallengeList = (container, challenges) => {
+        challenges.forEach((ch, index) => {
             const span = document.createElement("span");
             span.textContent = ch;
             span.style.cursor = "pointer";
             span.style.display = "inline";
             span.addEventListener("click", () => markUsed(ch));
-            cell.appendChild(span);
+            container.appendChild(span);
 
-            if (index < chList.length - 1) {
-                cell.appendChild(document.createTextNode(" | "));
+            if (index < challenges.length - 1) {
+                container.appendChild(document.createTextNode(" | "));
             }
         });
-    }
+    };
 
+    const poolHeading = document.createElement("h3");
+    poolHeading.textContent = "Main Challenge Pool";
+    container.appendChild(poolHeading);
+
+    const poolTable = document.createElement("table");
+    poolTable.border = 1;
+    const poolHeader = poolTable.insertRow();
+    poolHeader.insertCell().textContent = "Challenges";
+    const poolRow = poolTable.insertRow();
+    const poolContainer = poolRow.insertCell();
+    if (commonChallenges.length > 0) {
+        appendChallengeList(poolContainer, commonChallenges);
+    } else {
+        poolContainer.textContent = "No challenges are shared by every hive.";
+    }
+    container.appendChild(poolTable);
+
+    const hiveSpecificEntries = hiveEntries
+        .map(([hive, challenges]) => ({
+            hive,
+            challenges: challenges.filter(challenge => !commonChallengeSet.has(challenge))
+        }))
+        .filter(entry => entry.challenges.length > 0);
+
+    if (hiveSpecificEntries.length === 0) return;
+
+    const hiveHeading = document.createElement("h3");
+    hiveHeading.textContent = "Hive-Specific Challenges";
+    container.appendChild(hiveHeading);
+
+    const table = document.createElement("table");
+    table.border = 1;
+    const header = table.insertRow();
+    header.insertCell().textContent = "Hive";
+    header.insertCell().textContent = "Challenges";
+
+    for (const { hive, challenges } of hiveSpecificEntries) {
+        const row = table.insertRow();
+        row.insertCell().textContent = hive;
+        const cell = row.insertCell();
+        appendChallengeList(cell, challenges);
+    }
     container.appendChild(table);
 }
 

@@ -3,7 +3,7 @@
   <meta charset="utf-8">
   <title>Extinction Challenge Tool</title>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 
   <style>
     .layout {
@@ -39,16 +39,50 @@
   <div class="settings">
     <h2>Settings</h2>
 
-    <label>
-      Map:
-      <select id="map">
-        <option value="point_of_contact">Point of Contact</option>
-        <option value="nightfall">Nightfall</option>
-        <option value="mayday">Mayday</option>
-        <option value="awakening">Awakening</option>
-        <option value="exodus">Exodus</option>
-      </select>
-    </label>
+    <div id="settings-top-row">
+      <label>
+        Map:
+        <select id="map">
+          <option value="point_of_contact">Point of Contact</option>
+          <option value="nightfall">Nightfall</option>
+          <option value="mayday">Mayday</option>
+          <option value="awakening">Awakening</option>
+          <option value="exodus">Exodus</option>
+        </select>
+      </label>
+
+      <div id="spawn-only-controls" class="spawn-only" hidden>
+        <label>
+          Difficulty:
+          <select id="spawn-difficulty">
+            <option value="default">Regular</option>
+            <option value="hardcore">Hardcore</option>
+            <option value="chaos">Chaos</option>
+          </select>
+        </label>
+
+        <label>
+          Players:
+          <select id="spawn-players">
+            <option value="1">Solo</option>
+            <option value="2">2 Players</option>
+            <option value="3">3 Players</option>
+            <option value="4">4 Players</option>
+            <option value="uhc">UHC</option>
+          </select>
+        </label>
+
+        <label>
+          Cycle:
+          <select id="spawn-cycle"></select>
+        </label>
+
+        <label id="mayday-ugv-option" class="mayday-ugv-option" hidden>
+          <input id="mayday-ugv-checkbox" type="checkbox">
+          UGV Hive
+        </label>
+      </div>
+    </div>
 
     <div id="challenge-only-controls" class="challenge-only">
       <br><br>
@@ -62,17 +96,17 @@
 
       <br><br>
       <label>
-        Cycle:
-        <select id="cycle"></select>
-      </label>
-
-      <br><br>
-      <label>
         Players:
         <select id="players">
           <option value="1">Solo</option>
           <option value="2">Coop</option>
         </select>
+      </label>
+
+      <br><br>
+      <label>
+        Cycle:
+        <select id="cycle"></select>
       </label>
 
       <div id="remove-weapon-challenges-option" class="weapon-challenge-option" hidden>
@@ -92,43 +126,9 @@
       <div id="conduit-order"></div>
     </section>
 
-    <div id="spawn-only-controls" class="spawn-only" hidden>
-      <br><br>
-      <label>
-        Difficulty:
-        <select id="spawn-difficulty">
-          <option value="default">Regular</option>
-          <option value="hardcore">Hardcore</option>
-          <option value="chaos">Chaos</option>
-        </select>
-      </label>
-
-      <br><br>
-      <label>
-        Players:
-        <select id="spawn-players">
-          <option value="1">Solo</option>
-          <option value="2">2 Players</option>
-          <option value="3">3 Players</option>
-          <option value="4">4 Players</option>
-          <option value="uhc">UHC</option>
-        </select>
-      </label>
-
-      <br><br>
-      <label>
-        Cycle:
-        <select id="spawn-cycle"></select>
-      </label>
-
-      <label id="mayday-ugv-option" class="mayday-ugv-option" hidden>
-        <input id="mayday-ugv-checkbox" type="checkbox">
-        UGV Hive
-      </label>
-    </div>
   </div>
 
-  <div class="map">
+  <div id="map-reference-panel" class="map challenge-only">
     <h2>Map Reference</h2>
     
     <img id="map-image" style="display:none;">
