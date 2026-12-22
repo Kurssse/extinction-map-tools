@@ -474,8 +474,7 @@ function getSpawnEvents(rows, cycle, map) {
 function formatSpawnEventTrigger(event) {
     if (event.kind === "layer" && Number.isFinite(event.elapsedDrillTime) &&
         Number.isFinite(event.drillDepthRemaining)) {
-        return `Drill layer ${event.layerNumber}: ${event.elapsedDrillTime}s into drill ` +
-            `(${event.drillDepthRemaining}s remaining)`;
+        return `Drill layer ${event.layerNumber}: ${event.elapsedDrillTime}s into drill`;
     }
 
     if (event.kind === "layer") {
