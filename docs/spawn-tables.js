@@ -218,13 +218,16 @@ function populateSpawnCycles(rows, isChaos) {
 }
 
 function getSpawnCountSettings(map, difficulty, playerSelection) {
-    const playerCount = playerSelection === "uhc" ? 1 : Number(playerSelection);
-    const baseMultiplier = map === "point_of_contact" && difficulty !== "chaos"
+    const isUhc = playerSelection === "uhc";
+    const playerCount = isUhc ? 1 : Number(playerSelection);
+    const baseMultiplier = isUhc
+        ? 0.49
+        : map === "point_of_contact" && difficulty !== "chaos"
         ? 0.49
         : playerCount === 1 ? 1 : 0.49;
     const additionalMultiplier = 0.17;
     const multiplier = baseMultiplier + additionalMultiplier * (playerCount - 1);
-    const maxActiveAliens = playerCount === 1
+    const maxActiveAliens = !isUhc && playerCount === 1
         ? Math.ceil(18 * baseMultiplier)
         : 18;
 
@@ -268,7 +271,7 @@ function formatAlienSpawnCounts(row, multiplier, firstTypeColumn = 7) {
         brute: "hunter",
         spitter: "scorpion",
         minion: "seeker",
-        minion_nometeor: "seeker_nometeor",
+        minion_nometeor: "seeker",
         locust: "phantom",
         elite: "rhino"
     };
@@ -649,7 +652,7 @@ export async function refreshSpawnView() {
 
     const countSettings = getSpawnCountSettings(map, difficulty, playerSelection);
     const uhcNote = playerSelection === "uhc"
-        ? "UHC uses the Co-op table selection with 1-player scaling. "
+        ? "UHC uses the Co-op table selection with a 0.49 spawn multiplier. "
         : "";
     note.textContent = `${uhcNote}Spawn multiplier ${countSettings.multiplier.toFixed(2)} (base ${countSettings.baseMultiplier.toFixed(2)} + ${countSettings.additionalMultiplier.toFixed(2)} per extra player); max active aliens ${countSettings.maxActiveAliens}.`;
     container.textContent = "Loading spawn table...";

@@ -1,6 +1,6 @@
 import { appState } from "./shared.js";
 import { initializeChallenges, populateCycles, refreshChallengeView, updateExodusTrackerVisibility } from "./challenges.js";
-import { initializeSpawnTables, invalidateSpawnView, refreshSpawnView } from "./spawn-tables.js";
+import { initializeSpawnTables, invalidateSpawnView, refreshSpawnView } from "./spawn-tables.js?v=5";
 
 async function loadMapData(map) {
     const response = await fetch(`maps/${map}.json`);
